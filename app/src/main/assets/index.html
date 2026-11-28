@@ -377,19 +377,58 @@ function phonemeAudioKey(part,word){
 }
 function playPhoneme(part,word){
   const key=phonemeAudioKey(part,word);
-  if(!key){console.warn('No recorded phoneme for grapheme:',part);return Promise.resolve(false);}
+  if(!key){console.warn('No recorded phoneme for grapheme:',part);return Promise.resolve(false)}
+  return playPhonemeKey(key);
+}
+const graphemeRules=['tch','igh','air','ear','ure','sh','ch','th','wh','ph','ck','ng','qu','ee','ea','oo','ai','ay','oa','ow','ou','ar','or','er','ir','ur','oi','oy','ue','ew','au','aw'];
+function phonicsParts(word){
+  const out=[],w=String(word||'').toLowerCase();
+  for(let i=0;i<w.length;){
+    const match=graphemeRules.find(g=>w.slice(i,i+g.length)===g);
+    if(match){out.push(match);i+=match.length}else{out.push(w[i]);i++}
+  }
+  return out;
+}
+function phonicsSound(part,word,index){
+  const result=playPhoneme(part,word);
+  if(result&&typeof result.then==='function'){
+    result.then(played=>{
+      if(!played)speak(letterSoundExamples[String(part).toLowerCase()]||String(part),'slow');
+    });
+  }
+  return result;
+}
+function phonemeKeyForIpa(ipa){
+  const map={'iː':'ee','ɪ':'i','ʊ':'oo-book','uː':'oo','e':'e','ə':'u','ɜː':'ur','ɔː':'or','æ':'a','ʌ':'u','ɑː':'ar','ɒ':'o','ɪə':'ear','eɪ':'ai','ʊə':'ure','ɔɪ':'oi','əʊ':'oa','eə':'air','aɪ':'igh','aʊ':'ow','p':'p','b':'b','t':'t','d':'d','tʃ':'ch','dʒ':'j','k':'k','ɡ':'g','f':'f','v':'v','θ':'th','ð':'th-voiced','s':'s','z':'z','ʃ':'sh','ʒ':'zh','h':'h','m':'m','n':'n','ŋ':'ng','l':'l','r':'r','j':'y','w':'w'};
+  return map[ipa]||null;
+}
+function playIpaSound(ipa,word){
+  const key=phonemeKeyForIpa(ipa);
+  if(!key){speak(word,'slow');return Promise.resolve(false)}
+  return playPhonemeKey(key);
+}
+function playPhonemeKey(key){
   try{
-    if(phonemeAudioPlayer){phonemeAudioPlayer.pause();phonemeAudioPlayer.currentTime=0;}
+    if(phonemeAudioPlayer){phonemeAudioPlayer.pause();phonemeAudioPlayer.currentTime=0}
     const player=new Audio('audio/phonemes/'+key+'.mp3');
     phonemeAudioPlayer=player;
-    player.preload='auto'; player.volume=1;
+    player.preload='auto';player.volume=1;
     return new Promise(resolve=>{
-      player.onended=()=>resolve(true); player.onerror=()=>resolve(false);
-      player.play().catch(err=>{console.warn('Phoneme audio playback failed:',err);resolve(false);});
+      player.onended=()=>resolve(true);
+      player.onerror=()=>resolve(false);
+      player.play().catch(err=>{
+        console.warn('Phoneme audio playback failed:',err);
+        resolve(false);
+      });
     });
-  }catch(err){console.warn('Phoneme audio unavailable:',err);return Promise.resolve(false);}
+  }catch(err){
+    console.warn('Phoneme audio unavailable:',err);
+    return Promise.resolve(false);
+  }
 }
-function phonicsBlend(word){phonicsWord(word)}
+function phonicsBlend(word){
+  speak('Listen carefully. Now blend the sounds to say '+word+'.','slow');
+}
 function speakPhonicsTip(tip){
   const spoken=String(tip).replace(/\/([^/]+)\//g,'$1').replace(/IPA/gi,'sound');
   speak(spoken);
@@ -427,9 +466,10 @@ else if(sub==='phonemes'){
       <b>Example word: ${p.word}</b>
       <p class="muted" style="margin-top:8px">${p.tip}</p>
     </div>
-    <p class="muted">Listen to the example word, then try saying it aloud.</p>
+    <p class="muted">Listen to the sound first, then hear Miss Ada say the example word.</p>
     <div class="phonics-actions">
-      <button class="btn" onclick="speak('Listen to the word ${p.word}.')">🔊 Hear example</button>
+      <button class="btn" onclick="playIpaSound('${p.ipa}','${p.word}')">🔊 Hear phoneme</button>
+      <button class="btn light" onclick="phonicsWord('${p.word}')">Miss Ada says the word</button>
       <button class="btn light" onclick="speakPhonicsTip('${p.tip.replace(/'/g,"\\'")}')">How to make the sound</button>
     </div>
     <p class="muted">This is the traditional 44-sound British English teaching model. Accents can differ.</p>
