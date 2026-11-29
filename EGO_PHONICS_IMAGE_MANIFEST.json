@@ -1,0 +1,185 @@
+{
+  "version": "2.1.7",
+  "unique_images": 42,
+  "covered_sound_cards": 44,
+  "duplicate_example_words": {
+    "cat": [
+      "\u00e6",
+      "k"
+    ],
+    "go": [
+      "\u0259\u028a",
+      "\u0261"
+    ]
+  },
+  "images": [
+    {
+      "word": "sheep",
+      "file": "app/src/main/assets/images/phonics_examples/sheep.png"
+    },
+    {
+      "word": "ship",
+      "file": "app/src/main/assets/images/phonics_examples/ship.png"
+    },
+    {
+      "word": "book",
+      "file": "app/src/main/assets/images/phonics_examples/book.png"
+    },
+    {
+      "word": "food",
+      "file": "app/src/main/assets/images/phonics_examples/food.png"
+    },
+    {
+      "word": "bed",
+      "file": "app/src/main/assets/images/phonics_examples/bed.png"
+    },
+    {
+      "word": "about",
+      "file": "app/src/main/assets/images/phonics_examples/about.png"
+    },
+    {
+      "word": "bird",
+      "file": "app/src/main/assets/images/phonics_examples/bird.png"
+    },
+    {
+      "word": "door",
+      "file": "app/src/main/assets/images/phonics_examples/door.png"
+    },
+    {
+      "word": "cat",
+      "file": "app/src/main/assets/images/phonics_examples/cat.png"
+    },
+    {
+      "word": "cup",
+      "file": "app/src/main/assets/images/phonics_examples/cup.png"
+    },
+    {
+      "word": "car",
+      "file": "app/src/main/assets/images/phonics_examples/car.png"
+    },
+    {
+      "word": "hot",
+      "file": "app/src/main/assets/images/phonics_examples/hot.png"
+    },
+    {
+      "word": "here",
+      "file": "app/src/main/assets/images/phonics_examples/here.png"
+    },
+    {
+      "word": "day",
+      "file": "app/src/main/assets/images/phonics_examples/day.png"
+    },
+    {
+      "word": "pure",
+      "file": "app/src/main/assets/images/phonics_examples/pure.png"
+    },
+    {
+      "word": "boy",
+      "file": "app/src/main/assets/images/phonics_examples/boy.png"
+    },
+    {
+      "word": "go",
+      "file": "app/src/main/assets/images/phonics_examples/go.png"
+    },
+    {
+      "word": "hair",
+      "file": "app/src/main/assets/images/phonics_examples/hair.png"
+    },
+    {
+      "word": "my",
+      "file": "app/src/main/assets/images/phonics_examples/my.png"
+    },
+    {
+      "word": "now",
+      "file": "app/src/main/assets/images/phonics_examples/now.png"
+    },
+    {
+      "word": "pen",
+      "file": "app/src/main/assets/images/phonics_examples/pen.png"
+    },
+    {
+      "word": "bus",
+      "file": "app/src/main/assets/images/phonics_examples/bus.png"
+    },
+    {
+      "word": "tea",
+      "file": "app/src/main/assets/images/phonics_examples/tea.png"
+    },
+    {
+      "word": "dog",
+      "file": "app/src/main/assets/images/phonics_examples/dog.png"
+    },
+    {
+      "word": "chair",
+      "file": "app/src/main/assets/images/phonics_examples/chair.png"
+    },
+    {
+      "word": "jam",
+      "file": "app/src/main/assets/images/phonics_examples/jam.png"
+    },
+    {
+      "word": "fish",
+      "file": "app/src/main/assets/images/phonics_examples/fish.png"
+    },
+    {
+      "word": "van",
+      "file": "app/src/main/assets/images/phonics_examples/van.png"
+    },
+    {
+      "word": "think",
+      "file": "app/src/main/assets/images/phonics_examples/think.png"
+    },
+    {
+      "word": "this",
+      "file": "app/src/main/assets/images/phonics_examples/this.png"
+    },
+    {
+      "word": "sun",
+      "file": "app/src/main/assets/images/phonics_examples/sun.png"
+    },
+    {
+      "word": "zoo",
+      "file": "app/src/main/assets/images/phonics_examples/zoo.png"
+    },
+    {
+      "word": "she",
+      "file": "app/src/main/assets/images/phonics_examples/she.png"
+    },
+    {
+      "word": "measure",
+      "file": "app/src/main/assets/images/phonics_examples/measure.png"
+    },
+    {
+      "word": "moon",
+      "file": "app/src/main/assets/images/phonics_examples/moon.png"
+    },
+    {
+      "word": "nose",
+      "file": "app/src/main/assets/images/phonics_examples/nose.png"
+    },
+    {
+      "word": "sing",
+      "file": "app/src/main/assets/images/phonics_examples/sing.png"
+    },
+    {
+      "word": "hat",
+      "file": "app/src/main/assets/images/phonics_examples/hat.png"
+    },
+    {
+      "word": "leg",
+      "file": "app/src/main/assets/images/phonics_examples/leg.png"
+    },
+    {
+      "word": "red",
+      "file": "app/src/main/assets/images/phonics_examples/red.png"
+    },
+    {
+      "word": "wet",
+      "file": "app/src/main/assets/images/phonics_examples/wet.png"
+    },
+    {
+      "word": "yes",
+      "file": "app/src/main/assets/images/phonics_examples/yes.png"
+    }
+  ]
+}

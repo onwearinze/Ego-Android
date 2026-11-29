@@ -63,3 +63,15 @@ A dedicated Nursery Rhymes module now includes the five supplied songs. The supp
 ## Version 2.1.3
 - Spoken teaching prompts use the installed Android offline English TTS voice.
 - Added a 44-phoneme British English lesson and corrected phonics teaching away from schwa-added pseudo-sounds.
+
+
+## EGO 2.1.8 updates
+- Phonetic sound blending now follows word pronunciation for all 226 two-, three- and four-letter words; spelling-by-letter-name is a separate activity.
+- Wonderful World Animals now includes all 28 animals in the image catalogue.
+- Little Maths Shop contains 40 distinct shopping questions.
+- Listen and Do displays colour swatches and animal image choices.
+- See `EGO_2.1.8_CHANGELOG.md` for verification and the animal-sound recording status.
+
+## Animal sound recordings (2.1.9 update)
+
+Integrated the user's supplied animal_sounds.zip into `app/src/main/assets/audio/animals/`. Twenty-one MP3 recordings are bundled. Wonderful World now includes Animals, Birds and Sea Animals catalogue categories. Matching cards expose an offline Animal sound control; cards without a supplied matching recording do not show a nonfunctional control. Hen and Macaw/Parrot use the supplied chicken and parrots recordings respectively. No synthetic substitutes are used. See `ANIMAL_SOUND_ASSET_MANIFEST.json` for exact mappings.
